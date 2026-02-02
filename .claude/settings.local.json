@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(sudo chown:*)",
+      "Bash(node -e:*)",
+      "Bash(curl:*)",
+      "Bash(lsof:*)",
+      "Bash(xargs kill)",
+      "WebFetch(domain:mvp.vc)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}

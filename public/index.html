@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wealth Manager Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <span class="logo-mark">WM</span>
+        <span class="logo-text">Wealth Manager Finder</span>
+      </a>
+      <div class="nav-links">
+        <a href="#" class="nav-link" id="navSearchLink">Search</a>
+        <a href="#resultsSection" class="nav-link">Results</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-tag">Search Tool</p>
+      <h1 class="hero-title">Find Wealth Managers<br />In Any Market</h1>
+      <p class="hero-subtitle">Enter a zip code to discover wealth management firms using Google Maps data. Results are scraped in real-time and exportable to CSV.</p>
+
+      <form id="searchForm" class="hero-form">
+        <div class="input-group">
+          <input
+            type="text"
+            id="zipInput"
+            placeholder="Enter zip code"
+            maxlength="5"
+            pattern="\d{5}"
+            required
+            autocomplete="off"
+          />
+          <button type="submit" id="searchBtn">
+            <span class="btn-label">Search</span>
+            <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+        <span id="validationMsg" class="validation-msg"></span>
+      </form>
+    </div>
+  </section>
+
+  <!-- Progress -->
+  <section id="progressSection" class="progress-section hidden">
+    <div class="container">
+      <div class="progress-bar-container">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+      <p id="progressText" class="progress-text">Initializing...</p>
+      <p id="progressCount" class="progress-count"></p>
+    </div>
+  </section>
+
+  <!-- Controls & Results -->
+  <section class="results-wrapper">
+    <div class="container">
+
+      <div id="controlsSection" class="controls-section hidden">
+        <div class="controls-left">
+          <span id="resultSummary" class="result-summary"></span>
+        </div>
+        <div class="controls-right">
+          <input
+            type="text"
+            id="filterInput"
+            placeholder="Filter results..."
+            class="filter-input"
+          />
+          <button id="downloadBtn" class="btn-download">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download CSV
+          </button>
+        </div>
+      </div>
+
+      <div id="resultsSection" class="results-section hidden">
+        <div class="table-wrapper">
+          <table id="resultsTable">
+            <thead>
+              <tr>
+                <th data-sort="name">Firm Name <span class="sort-icon"></span></th>
+                <th data-sort="contact">Contact <span class="sort-icon"></span></th>
+                <th data-sort="phone">Phone <span class="sort-icon"></span></th>
+                <th data-sort="email">Email <span class="sort-icon"></span></th>
+                <th data-sort="address">Address <span class="sort-icon"></span></th>
+                <th data-sort="website">Website <span class="sort-icon"></span></th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="errorSection" class="error-section hidden">
+        <div class="error-box">
+          <strong>Error:</strong> <span id="errorText"></span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>Wealth Manager Finder</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
